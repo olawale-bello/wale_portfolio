@@ -3,6 +3,7 @@
 (function () {
   var TYPES = [
     { id: 'all', label: 'All' },
+    { id: '3d', label: '3D & Characters' },
     { id: 'web-design', label: 'Web Design' },
     { id: 'branding', label: 'Branding' },
     { id: 'print', label: 'Print & Packaging' },
@@ -12,6 +13,9 @@
     { id: 'personal', label: 'Personal' }
   ];
   var PROJECTS = {
+    'moody-flowers': ['3d', 'motion', 'personal'],
+    'do-not-pet': ['3d', 'motion', 'personal'],
+    'quote-posters': ['3d', 'print', 'personal'],
     'aldre': ['web-design', 'motion'],
     'osso': ['web-design', 'motion'],
     'one-night': ['web-design', 'motion'],
