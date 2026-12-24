@@ -194,9 +194,9 @@ function layout(){
   W=innerWidth;H=innerHeight;dpr=q;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
   const pad=Math.max(16,Math.min(W,H)*.035),top=Math.max(12,pad*.7),y0=top+Math.max(24,H*.03),tp=$('top');tp.style.cssText=`left:${pad}px;right:${pad}px;top:${top}px`;
   wide=W/H>1.2;
-  if(wide){ /* one word each side of him */
-    const s=Math.min(H*1.06,W*.72),h=Math.min(H*.50,W*.30),cw=(W-s*.50)/2-pad;body=[(W-s)/2,H-s,s,s];
-    rows=[[pad,y0+H*.05,cw,h],[W-pad-cw,y0+H*.05,cw,h]];
+  if(wide){ /* one line across the page, his flower and head in front of it; letters keep their own proportions */
+    const s=Math.min(H*.86,W*.72),h=Math.min(H*.36,W*.24);body=[(W-s)/2,H-s,s,s];
+    rows=[[pad,y0+H*.012,(W-pad*2)*.5,h],[W/2,y0+H*.012,(W-pad*2)*.5,h]];
   }else{ /* two lines, edge to edge, his flower just over the second */
     const h=Math.min((W-pad*2)*.40,H*.18),g=h*.085,used=y0+2*h+g,s=Math.min(W*1.42,(H-used)*1.20);body=[(W-s)/2,H-s,s,s];
     const k=Math.max(0,(body[1]+s*.03-used+h*.30)*.5);rows=[[pad,y0+k,W-2*pad,h],[pad,y0+k+h+g,W-2*pad,h]];
@@ -211,9 +211,13 @@ let wide=false,rows=[],LT={},shown='',shownAt=-9;const typeEl=$('type'),NS='http
 function build(){
   typeEl.replaceChildren();LT={};
   for(const m in TYPE){const g=document.createElementNS(NS,'g');g.style.visibility='hidden';g.setAttribute('fill',TYPE[m][3]);LT[m]={g,l:[]};
-    [0,1].forEach(n=>{const w=TYPE[m][n],[x,y,rw,h]=rows[n];let put=[];
-      if(!wide&&n&&SPLIT[w])put=SPLIT[w].map(([c,a,b])=>[c,x+a/1000*rw,b/1000*rw]);
-      else{let cx=0;const gp=rw*(wide?.027:.014),n0=[...w].length-1,sp=w.includes(' ')?gp*(wide?3:4.5):0;for(const c of w)if(c!=' ')cx+=GL[c][0];const k=(rw-gp*(n0-(sp?1:0))-sp)/cx;cx=x;for(const c of w){if(c==' '){cx+=sp-gp;continue}put.push([c,cx,GL[c][0]*k]);cx+=GL[c][0]*k+gp}}
+    if(wide){const x0=rows[0][0],aw=rows[0][2]*2,y=rows[0][1],hm=rows[0][3],w=TYPE[m][0]+' '+TYPE[m][1],gu=46,su=250;let cu=-gu;for(const c of w)cu+=c==' '?su-gu:GL[c][0]+gu;
+      const k=Math.min(aw/cu,hm/1000),h=Math.min(hm,k*1000*1.12),yb=y+h+(hm-h)*.55;let cx=x0+(aw-cu*k)/2,n=0,gone=0;
+      for(const c of w){if(c==' '){gone++;if(gone>TYPE[m][0].split(' ').length-1)n=1;cx+=(su-gu)*k;continue}
+        const e=document.createElementNS(NS,'path');e.setAttribute('d',GL[c][1]);g.append(e);LT[m].l.push({e,n,x:cx,w:GL[c][0]*k,y:yb,h,sx:k,sy:h/1000});cx+=(GL[c][0]+gu)*k}}
+    else [0,1].forEach(n=>{const w=TYPE[m][n],[x,y,rw,h]=rows[n];let put=[];
+      if(n&&SPLIT[w])put=SPLIT[w].map(([c,a,b])=>[c,x+a/1000*rw,b/1000*rw]);
+      else{let cx=0;const gp=rw*.014,n0=[...w].length-1,sp=w.includes(' ')?gp*4.5:0;for(const c of w)if(c!=' ')cx+=GL[c][0];const k=(rw-gp*(n0-(sp?1:0))-sp)/cx;cx=x;for(const c of w){if(c==' '){cx+=sp-gp;continue}put.push([c,cx,GL[c][0]*k]);cx+=GL[c][0]*k+gp}}
       for(const[c,X,B]of put){const e=document.createElementNS(NS,'path');e.setAttribute('d',GL[c][1]);g.append(e);LT[m].l.push({e,n,x:X,w:B,y:y+h,h,sx:B/GL[c][0],sy:h/1000})}});
     typeEl.append(g)}
   shown='';

@@ -71,7 +71,7 @@
   .browser-bar a{font-size:13px;font-weight:500;white-space:nowrap;}
 
   /* playable piece: a still until someone presses play */
-  .play{position:relative;display:block;height:min(82vh,860px);overflow:hidden;background:#111;}
+  .play{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#111;}
   .play img,.play iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;}
   .play .cta{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:16px 30px;border-radius:100px;background:#fff;color:#000;
     font-family:"Mona Sans",sans-serif;font-size:17px;font-weight:500;line-height:1.3;white-space:nowrap;}
@@ -136,7 +136,7 @@
     nav .tagline,nav .links{display:none;}
     .next-title{font-size:41px;white-space:normal;}
     .grid.two{grid-template-columns:1fr;}
-    .play{height:auto;aspect-ratio:3/4;}
+    .play{aspect-ratio:3/4;}
     .landscape{display:none;}
     .portrait{display:block;}
     .play .cta{font-size:16px;padding:14px 24px;}
@@ -203,7 +203,6 @@
     <div class="shots">
       <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-one-is-enough.jpg" alt="Seven Kevins, one for each mood, under the words One Is Enough">
       <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-close-up.jpg" alt="Kevin very close and very annoyed">
-      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-no-no.jpg" alt="Kevin baring his teeth in front of the words No No">
       <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-meets-ify.jpg" alt="Kevin startled by Ify, the white flower from Moody Flowers">
     </div>
   </div>
