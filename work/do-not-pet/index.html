@@ -71,7 +71,7 @@
   .browser-bar a{font-size:13px;font-weight:500;white-space:nowrap;}
 
   /* playable piece: a still until someone presses play */
-  .play{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#111;}
+  .play{position:relative;display:block;height:min(82vh,860px);overflow:hidden;background:#111;}
   .play img,.play iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;}
   .play .cta{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:16px 30px;border-radius:100px;background:#fff;color:#000;
     font-family:"Mona Sans",sans-serif;font-size:17px;font-weight:500;line-height:1.3;white-space:nowrap;}
@@ -79,10 +79,11 @@
   .portrait{display:none;}
   .play:focus-visible{outline:2px solid #fff;outline-offset:4px;}
 
-  /* vertical film beside its notes */
-  .film-row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:60px;align-items:end;}
-  .tall{aspect-ratio:9/16;}
-  .film-row p{font-size:17px;line-height:1.65;color:rgba(255,255,255,0.85);max-width:460px;}
+  /* mobile */
+  .mobile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;}
+  .phone{width:min(340px,100%);margin-inline:auto;border:10px solid #1a1a1a;border-radius:44px;overflow:hidden;background:#111;aspect-ratio:390/844;}
+  .phone video{width:100%;height:100%;object-fit:cover;}
+  .mobile p{font-size:17px;line-height:1.65;color:rgba(255,255,255,0.85);max-width:460px;}
 
   /* wide stills, edge to edge like the other project pages */
   .shots{display:flex;flex-direction:column;gap:12px;width:min(100vw,1920px);margin-left:calc(50% - min(50vw,960px));}
@@ -93,10 +94,10 @@
   .grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
   .grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
   .grid figure{position:relative;overflow:hidden;background:#111;aspect-ratio:var(--ar,3/4);}
-  .grid .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;}
+  .grid .big{grid-column:span 2;grid-row:span 2;}
   .grid .half{grid-column:span 2;}
   .grid.two .lead{grid-column:1/-1;}
-  .grid .wide{grid-column:span 2;aspect-ratio:auto;}
+  .grid .wide{grid-column:span 2;aspect-ratio:7/5;}
   .grid img{width:100%;height:100%;object-fit:cover;}
   .full img{width:100%;height:auto;}
 
@@ -122,7 +123,7 @@
     .rationale{padding:48px 0;}
     .block{padding:0 0 64px;}
     .shots{gap:6px;}
-    .film-row{grid-template-columns:1fr;gap:24px;}
+    .mobile{grid-template-columns:1fr;}
     .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr));}
     .grid.three .lead{grid-column:span 2;}
     .next-space{height:20vh;}
@@ -135,7 +136,7 @@
     nav .tagline,nav .links{display:none;}
     .next-title{font-size:41px;white-space:normal;}
     .grid.two{grid-template-columns:1fr;}
-    .play{aspect-ratio:3/4;}
+    .play{height:auto;aspect-ratio:3/4;}
     .landscape{display:none;}
     .portrait{display:block;}
     .play .cta{font-size:16px;padding:14px 24px;}
@@ -189,8 +190,28 @@
 
   <section class="block">
     <div class="block-head">
-      <h2 class="eyebrow">Play It</h2>
-      <a href="site/" target="_blank" rel="noopener">Open full screen &nearr;</a>
+      <h2 class="eyebrow">Showcase Film</h2>
+      <span class="block-note">20 seconds, sound on</span>
+    </div>
+    <div class="clip film">
+      <video controls playsinline preload="none" poster="media/kevin-wide_poster.jpg"><source src="media/kevin-wide.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <div class="block">
+    <h2 class="eyebrow">Scene by Scene</h2>
+    <div class="shots">
+      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-one-is-enough.jpg" alt="Seven Kevins, one for each mood, under the words One Is Enough">
+      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-close-up.jpg" alt="Kevin very close and very annoyed">
+      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-no-no.jpg" alt="Kevin baring his teeth in front of the words No No">
+      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-meets-ify.jpg" alt="Kevin startled by Ify, the white flower from Moody Flowers">
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head">
+      <h2 class="eyebrow">Full Website</h2>
+      <a href="site/" target="_blank" rel="noopener">Open full site &nearr;</a>
     </div>
     <div class="browser">
       <div class="browser-bar">
@@ -204,27 +225,15 @@
   </section>
 
   <section class="block">
-    <div class="block-head">
-      <h2 class="eyebrow">Film</h2>
-      <span class="block-note">20 seconds, sound on</span>
-    </div>
-    <div class="clip film">
-      <video controls playsinline preload="none" poster="media/kevin-wide_poster.jpg"><source src="media/kevin-wide.mp4" type="video/mp4"></video>
+    <h2 class="eyebrow">On Mobile</h2>
+    <div class="mobile">
+      <div class="phone"><video class="loop" muted loop playsinline preload="none" poster="media/phone-loop_poster.jpg"><source src="media/phone-loop.mp4" type="video/mp4"></video></div>
+      <p>On a phone Kevin fills the screen, with the headline stacked above his head. A finger combs his fur, and the headline and colour change with his mood just as they do on a desktop.</p>
     </div>
   </section>
 
-  <div class="block">
-    <h2 class="eyebrow">Kevin at Large</h2>
-    <div class="shots">
-      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-one-is-enough.jpg" alt="Seven Kevins, one for each mood, under the words One Is Enough">
-      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-close-up.jpg" alt="Kevin very close and very annoyed">
-      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-no-no.jpg" alt="Kevin baring his teeth in front of the words No No">
-      <img loading="lazy" width="1920" height="1080" src="media/scene-kevin-meets-ify.jpg" alt="Kevin startled by Ify, the white flower from Moody Flowers">
-    </div>
-  </div>
-
   <section class="block">
-    <h2 class="eyebrow">Seven Moods</h2>
+    <h2 class="eyebrow">Imagery</h2>
     <div class="grid two" style="--ar:16/9">
       <figure class="lead"><img loading="lazy" src="media/wide-deadpan.jpg" alt="Do Not Pet, Kevin unimpressed on blue"></figure>
       <figure><img loading="lazy" src="media/wide-surprised.jpg" alt="Excuse Me, Kevin startled on yellow"></figure>
@@ -237,7 +246,7 @@
   </section>
 
   <section class="block">
-    <h2 class="eyebrow">On the Wall</h2>
+    <h2 class="eyebrow">In the Room</h2>
     <div class="full"><img loading="lazy" src="media/room.jpg" width="1600" height="1140" alt="The Kevin posters framed above a sunny desk with a green chair and plants"></div>
     <p class="note">The full set framed in a 3D room, with four small extra prints made to fill the wall.</p>
   </section>
@@ -268,6 +277,21 @@
     box.className='play'; f.src=a.href; f.title=a.dataset.title; f.allow='autoplay';
     box.appendChild(f); a.replaceWith(box); f.focus();
   });
+})();
+</script>
+<script>
+// Play section clips only while they are on screen
+(function(){
+  var vids=document.querySelectorAll('video.loop');
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){v.preload='metadata';v.autoplay=true;});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){ if(v.preload==='none'){v.preload='auto';} var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+      else { v.pause(); }
+    });
+  },{threshold:0.35});
+  vids.forEach(function(v){io.observe(v);});
 })();
 </script>
 <script>
