@@ -84,6 +84,10 @@
   .tall{aspect-ratio:9/16;}
   .film-row p{font-size:17px;line-height:1.65;color:rgba(255,255,255,0.85);max-width:460px;}
 
+  /* wide stills, edge to edge like the other project pages */
+  .shots{display:flex;flex-direction:column;gap:12px;width:min(100vw,1920px);margin-left:calc(50% - min(50vw,960px));}
+  .shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#111;}
+
   /* posters and stills */
   .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
   .grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
@@ -116,6 +120,7 @@
     .meta-row{grid-template-columns:1fr;padding:48px 0;gap:16px;}
     .rationale{padding:48px 0;}
     .block{padding:0 0 64px;}
+    .shots{gap:6px;}
     .film-row{grid-template-columns:1fr;gap:24px;}
     .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr));}
     .grid.three .lead{grid-column:span 2;}
