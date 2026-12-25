@@ -13,6 +13,7 @@
     { id: 'personal', label: 'Personal' }
   ];
   var PROJECTS = {
+    'moody-christmas': ['3d', 'motion', 'social', 'personal'],
     'moody-flowers': ['3d', 'motion', 'personal'],
     'do-not-pet': ['3d', 'motion', 'personal'],
     'quote-posters': ['3d', 'print', 'personal'],
